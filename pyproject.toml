@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sf-releasenote"
+version = "0.1.0"
+description = "Salesforce Release Notes scraper and exporter"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright~=1.40",
+    "beautifulsoup4~=4.12",
+    "lxml~=5.0",
+    "openpyxl~=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+sf-releasenote = "sf_releasenote.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--cov=sf_releasenote", "--cov-report=term-missing"]
